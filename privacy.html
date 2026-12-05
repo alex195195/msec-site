@@ -11,18 +11,20 @@
 <main>
 <header><a href="index.html"><img src="logo.png" alt="MSEC"></a><h1>Політика конфіденційності</h1></header>
 <nav><a href="index.html">MSEC</a> · <a href="privacy.html">Privacy / Конфіденційність</a> · <a href="terms.html">Terms / Правила</a> · <a href="support.html">Support / Підтримка</a></nav>
-<p class="muted">Чинна з 2 грудня 2026 р. · Effective December 2, 2026</p>
+<p class="muted">Чинна з 5 грудня 2026 р. · Effective December 5, 2026 · iPhone та Android</p>
 <h2>Коротко</h2>
 <p>MSEC не збирає, не зберігає і не передає розробникові жодних ваших даних. У MSEC немає серверів: усе відбувається на ваших пристроях і між ними.</p>
 <h2>Які дані є і де вони зберігаються</h2>
 <ul>
-<li><b>Акаунт</b> — ключі шифрування, створені з вашої фрази з 24 слів. Зберігаються лише в Keychain вашого пристрою. Розробник їх не бачить і не може відновити.</li>
-<li><b>Контакти, повідомлення, фото, голосові й відео</b> — тільки на ваших пристроях, з захистом даних iOS, без резервних копій в iCloud. Між пристроями передаються зашифрованими наскрізно (X3DH + Double Ratchet).</li>
+<li><b>Акаунт</b> — ключі шифрування, створені з вашої фрази з 24 слів. Зберігаються лише на вашому пристрої: на iPhone — у Keychain, на Android — зашифрованими ключем з Android Keystore. Розробник їх не бачить і не може відновити.</li>
+<li><b>Контакти, повідомлення, фото, голосові й відео</b> — тільки на ваших пристроях, у закритому сховищі застосунку (на iPhone — із захистом даних iOS), без резервних копій в iCloud чи Google. Між пристроями передаються зашифрованими наскрізно (X3DH + Double Ratchet).</li>
 <li><b>Дзвінки</b> — звук і відео йдуть напряму між пристроями, зашифровані одноразовим ключем, і ніде не записуються.</li>
 </ul>
 <h2>Мережа</h2>
 <p>Щоб знайти співрозмовника, MSEC використовує відкриту P2P-мережу (HyperDHT). Як і в будь-якій P2P-мережі, ваша IP-адреса видима співрозмовнику і вузлам мережі, через які відбувається пошук. Вміст повідомлень і дзвінків вони не бачать. Якщо ви додасте власний ретранслятор, він бачить лише зашифрований потік і IP-адреси, і обслуговує лише ваші пристрої та ваші контакти.</p>
-<p><strong>Mesh без інтернету (якщо ви його ввімкнете).</strong> MSEC обмінюється зашифрованими пакетами з телефонами поруч, на яких є MSEC, через Bluetooth, Wi-Fi напряму або спільну мережу Wi-Fi, і передає пакети інших користувачів далі. Такі пакети запечатані: телефон, що їх несе, не бачить ні вмісту, ні відправника, ні отримувача. На пристрої вони зберігаються до 24 годин і потім видаляються. Дозвіл на Bluetooth використовується лише для цього. У спільній мережі Wi-Fi інші пристрої цієї мережі можуть бачити, що на телефоні працює MSEC (під випадковим ім'ям, без даних про вас). Дзвінок без інтернету йде напряму між двома телефонами в цій мережі: вони обмінюються своїми локальними IP-адресами всередині зашифрованого повідомлення, а звук і відео шифруються одноразовим ключем.</p>
+<p><strong>Mesh без інтернету (якщо ви його ввімкнете).</strong> MSEC обмінюється зашифрованими пакетами з телефонами поруч, на яких є MSEC, через Bluetooth, Wi-Fi напряму або спільну мережу Wi-Fi, і передає пакети інших користувачів далі. Такі пакети запечатані: телефон, що їх несе, не бачить ні вмісту, ні відправника, ні отримувача. На пристрої вони зберігаються до 24 годин і потім видаляються. Дозвіл на Bluetooth використовується лише для цього. На Android 11 і старіших система вимагає для пошуку Bluetooth-пристроїв ще й дозвіл на геолокацію: MSEC не визначає і не зберігає ваше місцезнаходження. У спільній мережі Wi-Fi інші пристрої цієї мережі можуть бачити, що на телефоні працює MSEC (під випадковим ім'ям, без даних про вас). Дзвінок без інтернету йде напряму між двома телефонами в цій мережі: вони обмінюються своїми локальними IP-адресами всередині зашифрованого повідомлення, а звук і відео шифруються одноразовим ключем.</p>
+<p><strong>Робота у фоні (Android).</strong> Щоб повідомлення й дзвінки надходили, коли MSEC згорнутий, на Android працює фонова служба з постійним сповіщенням. Сповіщення про нові повідомлення не містять їхнього тексту. Під час дзвінка служба також тримає мікрофон, щоб розмова не переривалася. Фонову роботу можна вимкнути: Акаунт (⚙) → «Працювати у фоні».</p>
+<p><strong>Камера і мікрофон</strong> використовуються лише тоді, коли ви робите фото, записуєте голосове чи відео або розмовляєте. Нічого не записується і не передається без вашої дії.</p>
 <h2>Що ми не робимо</h2>
 <ul>
 <li>Не збираємо аналітику, статистику, дані про збої чи рекламні ідентифікатори.</li>
@@ -32,7 +34,7 @@
 <h2>Скарги</h2>
 <p>Якщо ви поскаржитеся на користувача, MSEC відкриє лист у вашій поштовій програмі. Ви самі бачите, що в ньому (відбиток ключа, причина, за бажанням — останні повідомлення), і самі його надсилаєте. Ми використовуємо такий лист лише для розгляду скарги.</p>
 <h2>Видалення даних</h2>
-<p>Налаштування → «Видалити акаунт з цього пристрою» стирає ключі, контакти й історію з пристрою. Видалення застосунку теж стирає всі дані.</p>
+<p>Налаштування (на Android — Акаунт ⚙) → «Видалити акаунт з цього пристрою» стирає ключі, контакти й історію з пристрою. Видалення застосунку теж стирає всі дані.</p>
 <h2>Діти</h2>
 <p>MSEC не призначений для дітей до 13 років.</p>
 <h2>Контакти</h2>
@@ -44,13 +46,15 @@
 <p>MSEC does not collect, store or send the developer any of your data. MSEC has no servers: everything happens on your devices and between them.</p>
 <h2>What data exists and where it is kept</h2>
 <ul>
-<li><b>Account</b> — encryption keys derived from your 24-word recovery phrase, stored only in your device's Keychain. The developer cannot see or recover them.</li>
-<li><b>Contacts, messages, photos, voice notes and videos</b> — only on your devices, protected by iOS Data Protection and excluded from iCloud backup. Between devices they travel end-to-end encrypted (X3DH + Double Ratchet).</li>
+<li><b>Account</b> — encryption keys derived from your 24-word recovery phrase, stored only on your device: in the Keychain on iPhone, encrypted with a key from the Android Keystore on Android. The developer cannot see or recover them.</li>
+<li><b>Contacts, messages, photos, voice notes and videos</b> — only on your devices, in the app's private storage (with iOS Data Protection on iPhone), excluded from iCloud and Google backups. Between devices they travel end-to-end encrypted (X3DH + Double Ratchet).</li>
 <li><b>Calls</b> — audio and video go directly between devices, encrypted with a one-time key, and are never recorded.</li>
 </ul>
 <h2>Network</h2>
 <p>To find the person you talk to, MSEC uses an open peer-to-peer network (HyperDHT). As with any peer-to-peer network, your IP address is visible to that person and to the network nodes used for the lookup. They cannot see the content of messages or calls. A relay you add yourself only sees an encrypted stream and IP addresses, and serves only your devices and your contacts.</p>
-<p><strong>Offline mesh (if you turn it on).</strong> MSEC exchanges encrypted packets with nearby phones running MSEC over Bluetooth, peer-to-peer Wi-Fi or a shared Wi-Fi network, and passes other users' packets on. These packets are sealed: a phone carrying one sees neither its content nor its sender or recipient. They are kept on the device for at most 24 hours and then deleted. Bluetooth permission is used for this only. On a shared Wi-Fi network, other devices on that network can see that a phone is running MSEC (under a random name, with nothing about you). A call without internet goes directly between the two phones on that network: they exchange their local IP addresses inside an encrypted message, and audio and video are encrypted with a one-time key.</p>
+<p><strong>Offline mesh (if you turn it on).</strong> MSEC exchanges encrypted packets with nearby phones running MSEC over Bluetooth, peer-to-peer Wi-Fi or a shared Wi-Fi network, and passes other users' packets on. These packets are sealed: a phone carrying one sees neither its content nor its sender or recipient. They are kept on the device for at most 24 hours and then deleted. Bluetooth permission is used for this only. On Android 11 and older the system also requires the location permission to scan for Bluetooth devices: MSEC does not determine or store your location. On a shared Wi-Fi network, other devices on that network can see that a phone is running MSEC (under a random name, with nothing about you). A call without internet goes directly between the two phones on that network: they exchange their local IP addresses inside an encrypted message, and audio and video are encrypted with a one-time key.</p>
+<p><strong>Background work (Android).</strong> So that messages and calls arrive while MSEC is closed, a background service with a persistent notification runs on Android. New-message notifications do not contain the message text. During a call the service also keeps the microphone on so the call is not cut off. Background work can be turned off: Account (⚙) → "Work in the background".</p>
+<p><strong>Camera and microphone</strong> are used only when you take a photo, record a voice note or video, or are on a call. Nothing is recorded or sent without your action.</p>
 <h2>What we don't do</h2>
 <ul>
 <li>No analytics, statistics, crash reports or advertising identifiers.</li>
@@ -60,7 +64,7 @@
 <h2>Reports</h2>
 <p>If you report a user, MSEC opens an email in your mail app. You see exactly what it contains (key fingerprint, reason and, if you choose, recent messages) and send it yourself. We use such an email only to handle the report.</p>
 <h2>Deleting data</h2>
-<p>Settings → "Delete account from this device" erases the keys, contacts and history from the device. Deleting the app erases all its data too.</p>
+<p>Settings (on Android: Account ⚙) → "Delete account from this device" erases the keys, contacts and history from the device. Deleting the app erases all its data too.</p>
 <h2>Children</h2>
 <p>MSEC is not intended for children under 13.</p>
 <h2>Contact</h2>
