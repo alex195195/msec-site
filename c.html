@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Контакт у MSEC · MSEC contact</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.png">
+<style>
+.go { display: block; margin: 24px 0 12px; padding: 16px 18px; border: 1px solid var(--gold); border-radius: 12px; text-align: center; text-decoration: none; color: var(--text); font-weight: 600; }
+.go.off { opacity: .55; pointer-events: none; border-color: #333; }
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><img src="logo.png" alt="MSEC"></a><h1>MSEC</h1></header>
+<!-- The short profile QR leads here: https://…/c#KEY. The code after "#" never leaves this
+     phone (browsers don't send it to the site); this page only hands it to the MSEC app. -->
+<p style="text-align:center">Вас запрошують додати контакт у MSEC.<br><span class="muted">You are invited to add a contact in MSEC.</span></p>
+<a class="go" id="open" href="#">Відкрити в MSEC · Open in MSEC</a>
+<p class="muted" style="text-align:center" id="hint">Ще немає MSEC? <a href="get.html">Встановіть його</a>, потім відскануйте код ще раз у MSEC → «Додати контакт».<br>No MSEC yet? <a href="get.html">Install it</a>, then scan the code again in MSEC → “Add contact”.</p>
+<nav><a href="index.html">MSEC</a> · <a href="privacy.html">Privacy / Конфіденційність</a> · <a href="support.html">Support / Підтримка</a></nav>
+</main>
+<script>
+var key = (location.hash || '').slice(1)
+var open = document.getElementById('open')
+if (/^[A-Za-z0-9_-]{43}$/.test(key)) {
+  open.href = 'msec://c#' + key
+  // A phone that has MSEC opens it right away; otherwise the page stays with the install link.
+  if (/iphone|ipad|ipod|android/i.test(navigator.userAgent)) location.href = open.href
+} else {
+  open.className += ' off'
+  open.textContent = 'Код пошкоджено · The code is damaged'
+}
+</script>
+</body>
+</html>
