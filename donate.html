@@ -19,5 +19,14 @@
 <p class="muted">MSEC is free and has no ads. Support is voluntary: it unlocks nothing in the app, it only helps it grow. Thank you!</p>
 <h2>Ko-fi</h2>
 <a class="go" href="https://ko-fi.com/msecapp" rel="noopener">Підтримати на Ko-fi · Support on Ko-fi</a>
-<!-- PAYPAL: section with the PayPal e-mail goes here once Alex gives it. -->
+<h2>PayPal</h2>
+<p>У PayPal виберіть «Надіслати» і вкажіть цю адресу:<br><span class="muted">In PayPal choose “Send” and enter this address:</span></p>
+<p class="go" style="user-select:all;cursor:text">oleksandr.halahan195@gmail.com</p>
+<p style="text-align:center"><button id="copy" type="button">Копіювати адресу · Copy address</button></p>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this
+  navigator.clipboard.writeText('oleksandr.halahan195@gmail.com').then(function () { b.textContent = 'Скопійовано · Copied' })
+})
+</script>
 </main></body></html>
