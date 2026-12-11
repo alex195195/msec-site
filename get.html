@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Встановити MSEC · Install MSEC</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.png">
+<style>
+.stores { display: grid; gap: 12px; margin: 24px 0; }
+.stores a { display: block; padding: 14px 18px; border: 1px solid #333; border-radius: 12px; text-decoration: none; color: var(--text); }
+.stores a.here { border-color: var(--gold); }
+.stores a b { color: var(--gold); }
+.stores a.soon { opacity: .55; pointer-events: none; }
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><img src="logo.png" alt="MSEC"></a><h1>MSEC</h1></header>
+<p style="text-align:center">Встановіть MSEC на свій пристрій.<br><span class="muted">Install MSEC on your device.</span></p>
+<div class="stores" id="stores"></div>
+<p class="muted" style="text-align:center">Почніть з телефона: він головний пристрій акаунта. Комп'ютер потім під'єднується до нього через QR-код.<br>Start on your phone: it is the account's main device. Then link a computer to it with a QR code.</p>
+<nav><a href="index.html">MSEC</a> · <a href="privacy.html">Privacy / Конфіденційність</a> · <a href="support.html">Support / Підтримка</a></nav>
+</main>
+<script>
+// Where each version is installed from. An empty link shows "soon" (not published yet).
+var LINKS = {
+  ios:     { name: 'iPhone · iPad · Mac', store: 'App Store', url: '' },       // https://apps.apple.com/app/id…
+  android: { name: 'Android', store: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.alexgalagan.msec' },
+  windows: { name: 'Windows', store: 'Microsoft Store', url: '' },
+  linux:   { name: 'Linux', store: 'AppImage · deb', url: '' }
+};
+
+function platform () {
+  var ua = navigator.userAgent || '';
+  if (/android/i.test(ua)) return 'android';
+  if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/macintosh|mac os x/i.test(ua)) return 'ios';
+  if (/windows/i.test(ua)) return 'windows';
+  if (/linux|x11|cros/i.test(ua)) return 'linux';
+  return '';
+}
+
+var here = platform();
+var box = document.getElementById('stores');
+['ios', 'android', 'windows', 'linux'].sort(function (a, b) { return (b === here) - (a === here) }).forEach(function (key) {
+  var item = LINKS[key];
+  var a = document.createElement('a');
+  if (item.url) a.href = item.url; else a.className = 'soon';
+  if (key === here) a.className += ' here';
+  a.innerHTML = '<b></b><br><span class="muted"></span>';
+  a.querySelector('b').textContent = item.name;
+  a.querySelector('span').textContent = item.url ? item.store : item.store + ' · незабаром / soon';
+  box.appendChild(a);
+});
+
+// A phone that scanned the code goes straight to its store.
+if ((here === 'ios' || here === 'android') && LINKS[here].url && /iphone|ipad|ipod|android/i.test(navigator.userAgent)) {
+  location.replace(LINKS[here].url);
+}
+</script>
+</body>
+</html>

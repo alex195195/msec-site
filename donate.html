@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>MSEC — Підтримати · Support MSEC</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.png">
+<style>
+.go { display: block; margin: 16px 0 12px; padding: 16px 18px; border: 1px solid var(--gold); border-radius: 12px; text-align: center; text-decoration: none; color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><img src="logo.png" alt="MSEC"></a><h1>Підтримати MSEC</h1></header>
+<nav><a href="index.html">MSEC</a> · <a href="privacy.html">Privacy / Конфіденційність</a> · <a href="terms.html">Terms / Правила</a> · <a href="support.html">Support / Підтримка</a></nav>
+<p>MSEC безкоштовний і без реклами. Підтримка добровільна: вона нічого не відкриває в застосунку, лише допомагає його розвивати. Дякуємо!</p>
+<p class="muted">MSEC is free and has no ads. Support is voluntary: it unlocks nothing in the app, it only helps it grow. Thank you!</p>
+<h2>Ko-fi</h2>
+<a class="go" href="https://ko-fi.com/msecapp" rel="noopener">Підтримати на Ko-fi · Support on Ko-fi</a>
+<h2>PayPal</h2>
+<p>У PayPal виберіть «Надіслати» і вкажіть цю адресу:<br><span class="muted">In PayPal choose “Send” and enter this address:</span></p>
+<p class="go" style="user-select:all;cursor:text">oleksandr.halahan195@gmail.com</p>
+<p style="text-align:center"><button id="copy" type="button">Копіювати адресу · Copy address</button></p>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this
+  navigator.clipboard.writeText('oleksandr.halahan195@gmail.com').then(function () { b.textContent = 'Скопійовано · Copied' })
+})
+</script>
+</main></body></html>
